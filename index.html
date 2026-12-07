@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATRIX ADVENTURE | Matematika Kelas XI SMA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <?!= include('style'); ?>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo-wrap">
+        <div class="logo-icon">[A]</div>
+        <div>
+          <span class="logo-title">MATRIX ADVENTURE</span>
+          <span class="logo-sub">Matematika Kelas XI • Fase F</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="user-pill" id="userPill" style="display: none;">
+          👤 <strong id="pillNama">Siswa</strong> (<span id="pillKelas">XI</span>)
+        </span>
+        <button type="button" class="btn-rekap-top" onclick="bukaRekapGuru()">📊 Rekap Kelas</button>
+      </div>
+    </div>
+
+    <!-- MENU NAVIGASI UTAMA -->
+    <nav class="step-nav" id="stepNav" style="display: none;">
+      <button class="tab-link active" data-page="page-tujuan">🎯 Tujuan</button>
+      <button class="tab-link" data-page="page-materi">📘 Materi (6 Kasus)</button>
+      <button class="tab-link" data-page="page-lab">🧪 Lab Matriks</button>
+      <button class="tab-link" data-page="page-game">🎮 Mission Game</button>
+      <button class="tab-link" data-page="page-kuis">📝 Kuis (15 Soal)</button>
+      <button class="tab-link" data-page="page-refleksi">💭 Refleksi</button>
+      <button class="tab-link" data-page="page-hasil">🏆 Hasil Belajar</button>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ========================================================= -->
+    <!-- 1. HALAMAN BERANDA                                         -->
+    <!-- ========================================================= -->
+    <section id="page-beranda" class="view-section active">
+      <div class="hero-box">
+        <div class="hero-art">
+          <div class="art-badge">Petualangan Matematika Kontekstual</div>
+          <div class="matrix-art-card">
+            <div class="m-bracket-lg">[</div>
+            <div class="m-art-grid">
+              <div class="art-cell"><span>Baris 1</span><strong>🍜 24</strong></div>
+              <div class="art-cell"><span>Kolom 2</span><strong>🧃 38</strong></div>
+              <div class="art-cell"><span>a₂₁</span><strong>📦 15</strong></div>
+              <div class="art-cell"><span>Ordo 2×2</span><strong>💰 50</strong></div>
+            </div>
+            <div class="m-bracket-lg">]</div>
+          </div>
+          <p class="art-caption">Ubah data tabel kehidupan nyata menjadi susunan matriks yang rapi, cepat dianalisis, dan bermakna!</p>
+        </div>
+
+        <div class="hero-form-area">
+          <h1>MATRIX ADVENTURE:<br><span class="pastel-highlight">Menjelajahi Penerapan Matriks dalam Kehidupan Sehari-hari</span></h1>
+          <p class="lead-text">Selamat datang di media pembelajaran interaktif kelas XI SMA. Pelajari bagaimana pengelola kantin, kasir toko, hingga perusahaan menggunakan matriks untuk mengambil keputusan.</p>
+
+          <form id="formMulai" class="start-card">
+            <h3>🧑‍🎓 Identitas Peserta Didik</h3>
+            <div class="input-group">
+              <label for="siswaNama">Nama Lengkap</label>
+              <input type="text" id="siswaNama" placeholder="Ketik nama lengkapmu..." required>
+            </div>
+            <div class="input-group">
+              <label for="siswaKelas">Kelas</label>
+              <select id="siswaKelas" required>
+                <option value="">-- Pilih Kelas XI --</option>
+                <option value="XI-1">XI-1</option>
+                <option value="XI-2">XI-2</option>
+                <option value="XI-3">XI-3</option>
+                <option value="XI-4">XI-4</option>
+                <option value="XI-5">XI-5</option>
+                <option value="XI-6">XI-6</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">🚀 Mulai Pembelajaran</button>
+          </form>
+
+          <details class="guide-accordion">
+            <summary>📖 Petunjuk Penggunaan Media (Klik untuk membaca)</summary>
+            <ol>
+              <li>Isi <strong>Nama Lengkap</strong> dan <strong>Kelas</strong>, lalu tekan tombol <strong>Mulai Pembelajaran</strong>.</li>
+              <li>Pelajari <strong>Tujuan</strong> dan <strong>6 Studi Kasus Materi</strong> secara berurutan.</li>
+              <li>Uji pemahamanmu di <strong>Laboratorium Matriks</strong> dengan mengubah angka tabel secara bebas.</li>
+              <li>Selesaikan tantangan 5 level di <strong>Mission Game</strong> untuk mengumpulkan poin.</li>
+              <li>Kerjakan <strong>15 Soal Kuis Interaktif</strong>, isi <strong>Refleksi</strong>, lalu klik <strong>Kirim Hasil Belajar</strong> agar nilaimu tercatat di rekap guru.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. TUJUAN PEMBELAJARAN                                    -->
+    <!-- ========================================================= -->
+    <section id="page-tujuan" class="view-section">
+      <div class="sec-head">
+        <span class="badge-step">Tahap 1 dari 7</span>
+        <h2>Tujuan Pembelajaran</h2>
+        <p>Melalui eksplorasi interaktif pada MATRIX ADVENTURE, peserta didik mampu:</p>
+      </div>
+
+      <div class="cards-grid-2">
+        <div class="feature-card">
+          <div class="icon-circle">💡</div>
+          <div>
+            <h4>1. Memahami Manfaat Matriks</h4>
+            <p>Menjelaskan peran dan manfaat penyusunan data ke dalam bentuk matriks dalam berbagai aktivitas kehidupan sehari-hari.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="icon-circle">🔍</div>
+          <div>
+            <h4>2. Mengidentifikasi Informasi</h4>
+            <p>Mengenali permasalahan dan informasi terstruktur (baris dan kolom) yang tepat disajikan menggunakan konsep matriks.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="icon-circle">📐</div>
+          <div>
+            <h4>3. Menyajikan Data ke Bentuk Matriks</h4>
+            <p>Mengubah data tabel dari masalah kontekstual menjadi notasi matriks lengkap dengan ordo dan posisi elemennya.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="icon-circle">⚙️</div>
+          <div>
+            <h4>4. Menyelesaikan Masalah Kontekstual</h4>
+            <p>Menerapkan operasi dasar matriks untuk menganalisis dan memecahkan persoalan nyata di sekitar kita.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="docs-banner">
+        <div>
+          <strong>📄 Bahan Bacaan & Ringkasan Materi (Google Docs)</strong>
+          <p>Akses modul pendamping dari guru untuk mempelajari definisi, jenis-jenis matriks, dan contoh soal tambahan.</p>
+        </div>
+        <!-- GANTI HREF DI BAWAH DENGAN URL GOOGLE DOCS ANDA -->
+        <a id="btnGoogleDocs" href="https://docs.google.com" target="_blank" rel="noopener" class="btn btn-pastel">
+          Buka Materi Tambahan ↗
+        </a>
+      </div>
+
+      <div class="bottom-nav">
+        <span></span>
+        <button type="button" class="btn btn-primary" onclick="pindahHalaman('page-materi')">Lanjut ke Materi Pembelajaran →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. MATERI PEMBELAJARAN (6 KONTEKS NYATA)                  -->
+    <!-- ========================================================= -->
+    <section id="page-materi" class="view-section">
+      <div class="sec-head">
+        <span class="badge-step">Tahap 2 dari 7</span>
+        <h2>Materi Pembelajaran Kontekstual</h2>
+        <p>Klik masing-masing studi kasus di bawah ini untuk melihat transformasi masalah nyata menjadi bentuk matriks.</p>
+      </div>
+
+      <div class="concept-strip">
+        <strong>Konsep Inti:</strong> Matriks menyusun bilangan ke dalam <strong>Baris</strong> (arah mendatar →) dan <strong>Kolom</strong> (arah menurun ↓). Letak setiap angka dinyatakan sebagai <code>a<sub>ij</sub></code> (baris ke-<code>i</code>, kolom ke-<code>j</code>).
+      </div>
+
+      <div class="case-tabs" id="caseTabs">
+        <button class="case-btn active" data-idx="0">🏪 1. Penjualan Toko</button>
+        <button class="case-btn" data-idx="1">🏫 2. Jumlah Siswa</button>
+        <button class="case-btn" data-idx="2">📦 3. Stok Gudang</button>
+        <button class="case-btn" data-idx="3">🍜 4. Pesanan Kantin</button>
+        <button class="case-btn" data-idx="4">🏭 5. Produksi Perusahaan</button>
+        <button class="case-btn" data-idx="5">💰 6. Keuangan Sederhana</button>
+      </div>
+
+      <div id="caseContent" class="panel-card"></div>
+
+      <div class="bottom-nav">
+        <button type="button" class="btn btn-outline" onclick="pindahHalaman('page-tujuan')">← Sebelumnya</button>
+        <button type="button" class="btn btn-primary" onclick="pindahHalaman('page-lab')">Lanjut ke Laboratorium Matriks →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. LABORATORIUM MATRIKS (SIMULASI)                        -->
+    <!-- ========================================================= -->
+    <section id="page-lab" class="view-section">
+      <div class="sec-head">
+        <span class="badge-step">Tahap 3 dari 7</span>
+        <h2>Laboratorium Matriks: Simulasi Penjualan Kantin</h2>
+        <p>Masukkan atau ubah angka penjualan menu kantin pada tabel. Perhatikan bagaimana matriks berubah otomatis dan pilih baris/kolom untuk menyorot elemen!</p>
+      </div>
+
+      <div class="lab-grid">
+        <!-- Panel Input Tabel -->
+        <div class="panel-card">
+          <div class="panel-head-row">
+            <h3>📋 Tabel Penjualan Kantin Sekolah (Porsi)</h3>
+            <button type="button" class="btn btn-sm btn-outline" onclick="resetLab()">🔄 Reset Simulasi</button>
+          </div>
+          <p class="muted-sm">Ubah angka di dalam sel tabel di bawah ini:</p>
+
+          <div class="table-scroll">
+            <table class="lab-table">
+              <thead>
+                <tr>
+                  <th>Menu \ Hari</th>
+                  <th>Senin (Kolom 1)</th>
+                  <th>Selasa (Kolom 2)</th>
+                  <th>Rabu (Kolom 3)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Nasi Goreng</strong> <span class="badge-mini">Baris 1</span></td>
+                  <td><input type="number" class="lab-num" data-r="0" data-c="0" value="32" min="0" max="999"></td>
+                  <td><input type="number" class="lab-num" data-r="0" data-c="1" value="28" min="0" max="999"></td>
+                  <td><input type="number" class="lab-num" data-r="0" data-c="2" value="35" min="0" max="999"></td>
+                </tr>
+                <tr>
+                  <td><strong>Soto Ayam</strong> <span class="badge-mini">Baris 2</span></td>
+                  <td><input type="number" class="lab-num" data-r="1" data-c="0" value="20" min="0" max="999"></td>
+                  <td><input type="number" class="lab-num" data-r="1" data-c="1" value="25" min="0" max="999"></td>
+                  <td><input type="number" class="lab-num" data-r="1" data-c="2" value="22" min="0" max="999"></td>
+                </tr>
+                <tr>
+                  <td><strong>Es Teh Manis</strong> <span class="badge-mini">Baris 3</span></td>
+                  <td><input type="number" class="lab-num" data-r="2" data-c="0" value="45" min="0" max="999"></td>
+                  <td><input type="number" class="lab-num" data-r="2" data-c="1" value="40" min="0" max="999"></td>
+                  <td><input type="number" class="lab-num" data-r="2" data-c="2" value="50" min="0" max="999"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="selector-box">
+            <label>🎯 Pilih Baris & Kolom untuk Menyorot Elemen Matriks:</label>
+            <div class="select-pair">
+              <select id="labRowSelect">
+                <option value="0">Baris 1 (Nasi Goreng)</option>
+                <option value="1">Baris 2 (Soto Ayam)</option>
+                <option value="2">Baris 3 (Es Teh Manis)</option>
+              </select>
+              <select id="labColSelect">
+                <option value="0">Kolom 1 (Senin)</option>
+                <option value="1">Kolom 2 (Selasa)</option>
+                <option value="2">Kolom 3 (Rabu)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Hasil Matriks & Penjelasan Posisi -->
+        <div class="panel-card">
+          <h3>🧮 Bentuk Matriks K (Ordo 3 × 3)</h3>
+          <p class="muted-sm">Klik langsung angka pada matriks atau gunakan pemilih baris & kolom.</p>
+
+          <div class="matrix-stage">
+            <span class="mat-label">K =</span>
+            <div class="mat-brackets">
+              <div class="mat-3x3" id="labMatrixRender"></div>
+            </div>
+          </div>
+
+          <div class="position-explain" id="labExplainBox"></div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button type="button" class="btn btn-outline" onclick="pindahHalaman('page-materi')">← Sebelumnya</button>
+        <button type="button" class="btn btn-primary" onclick="pindahHalaman('page-game')">Lanjut ke Mission Game →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. MISSION GAME (5 LEVEL BERTINGKAT)                      -->
+    <!-- ========================================================= -->
+    <section id="page-game" class="view-section">
+      <div class="sec-head">
+        <span class="badge-step">Tahap 4 dari 7</span>
+        <h2>Mission Game: Petualangan 5 Level</h2>
+        <p>Selesaikan setiap level misi untuk membuka level berikutnya dan kumpulkan hingga <strong>100 Poin</strong>!</p>
+      </div>
+
+      <div class="game-hud">
+        <div>🏅 Total Poin Game: <strong id="hudGameScore">0</strong> / 100</div>
+        <div>🔓 Progress Level: <strong id="hudGameLevel">1</strong> / 5</div>
+      </div>
+
+      <div id="missionContainer" class="panel-card"></div>
+
+      <div class="bottom-nav">
+        <button type="button" class="btn btn-outline" onclick="pindahHalaman('page-lab')">← Sebelumnya</button>
+        <button type="button" class="btn btn-primary" onclick="pindahHalaman('page-kuis')">Lanjut ke Kuis Interaktif →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. KUIS INTERAKTIF (15 SOAL ACAK)                         -->
+    <!-- ========================================================= -->
+    <section id="page-kuis" class="view-section">
+      <div class="sec-head">
+        <span class="badge-step">Tahap 5 dari 7</span>
+        <h2>Kuis Interaktif Penerapan Matriks</h2>
+        <p>Terdiri dari 15 soal acak (5 Mudah, 5 Sedang, 5 HOTS). Pilih satu jawaban terbaik dan pelajari pembahasannya.</p>
+      </div>
+
+      <div class="quiz-hud">
+        <span>Terjawab: <strong id="qCount">0</strong> / 15</span>
+        <span>Benar: <strong id="qCorrect">0</strong></span>
+        <span>Nilai Sementara: <strong id="qScore">0</strong></span>
+      </div>
+
+      <div id="quizList"></div>
+
+      <div id="quizFinishBanner" class="panel-card finish-quiz-box" style="display: none;">
+        <h3>🎉 Semua Soal Kuis Telah Dijawab!</h3>
+        <div class="stats-4">
+          <div class="stat-pill"><span>Benar</span><strong id="statBenar">0</strong></div>
+          <div class="stat-pill"><span>Salah</span><strong id="statSalah">0</strong></div>
+          <div class="stat-pill"><span>Nilai Akhir</span><strong id="statNilai">0</strong></div>
+          <div class="stat-pill"><span>Predikat</span><strong id="statPredikat">-</strong></div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button type="button" class="btn btn-outline" onclick="pindahHalaman('page-game')">← Sebelumnya</button>
+        <button type="button" class="btn btn-primary" onclick="pindahHalaman('page-refleksi')">Lanjut ke Refleksi →</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. REFLEKSI PEMBELAJARAN                                  -->
+    <!-- ========================================================= -->
+    <section id="page-refleksi" class="view-section">
+      <div class="sec-head">
+        <span class="badge-step">Tahap 6 dari 7</span>
+        <h2>Refleksi Diri Peserta Didik</h2>
+        <p>Tuliskan pengalaman dan pemahamanmu selama mengikuti pembelajaran hari ini dengan jujur.</p>
+      </div>
+
+      <form id="formRefleksi" class="panel-card">
+        <div class="input-group">
+          <label for="ref1">1. Apa hal baru yang kamu pelajari hari ini?</label>
+          <textarea id="ref1" rows="3" placeholder="Tuliskan hal baru yang kamu temukan..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="ref2">2. Apa manfaat matriks dalam kehidupan sehari-hari?</label>
+          <textarea id="ref2" rows="3" placeholder="Jelaskan manfaat matriks menurut pemahamanmu..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="ref3">3. Bagian mana yang paling menarik dari pembelajaran ini?</label>
+          <textarea id="ref3" rows="3" placeholder="Misalnya simulasi lab, mission game, atau studi kasus..." required></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="ref4">4. Apa yang masih belum kamu pahami?</label>
+          <textarea id="ref4" rows="3" placeholder="Tuliskan bagian yang ingin kamu tanyakan atau pelajari lagi (atau tulis 'Sudah paham semua')..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Simpan Refleksi & Lihat Hasil Belajar →</button>
+      </form>
+
+      <div class="bottom-nav">
+        <button type="button" class="btn btn-outline" onclick="pindahHalaman('page-kuis')">← Sebelumnya</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 8. HASIL BELAJAR & KIRIM KE SPREADSHEET                   -->
+    <!-- ========================================================= -->
+    <section id="page-hasil" class="view-section">
+      <div class="sec-head">
+        <span class="badge-step">Tahap 7 dari 7</span>
+        <h2>Laporan Hasil Belajar</h2>
+        <p>Periksa kembali ringkasan nilaimu di bawah ini, lalu tekan tombol <strong>Kirim Hasil Belajar</strong>.</p>
+      </div>
+
+      <div class="panel-card report-card">
+        <div class="report-identity">
+          <div><span>Nama Siswa</span><strong id="repNama">-</strong></div>
+          <div><span>Kelas</span><strong id="repKelas">-</strong></div>
+          <div><span>Poin Mission Game</span><strong id="repGame">0</strong></div>
+        </div>
+
+        <div class="report-scores">
+          <div class="r-box">
+            <span>Nilai Kuis</span>
+            <strong id="repNilai">0</strong>
+          </div>
+          <div class="r-box">
+            <span>Jawaban Benar</span>
+            <strong id="repBenar" class="txt-green">0</strong>
+          </div>
+          <div class="r-box">
+            <span>Jawaban Salah</span>
+            <strong id="repSalah" class="txt-red">0</strong>
+          </div>
+          <div class="r-box">
+            <span>Predikat</span>
+            <strong id="repPredikat">-</strong>
+          </div>
+        </div>
+
+        <div class="report-refleksi">
+          <h4>📝 Ringkasan Refleksi Kamu:</h4>
+          <p><strong>1. Hal baru yang dipelajari:</strong> <span id="repRef1">-</span></p>
+          <p><strong>2. Manfaat matriks sehari-hari:</strong> <span id="repRef2">-</span></p>
+          <p><strong>3. Bagian paling menarik:</strong> <span id="repRef3">-</span></p>
+          <p><strong>4. Hal yang belum dipahami:</strong> <span id="repRef4">-</span></p>
+        </div>
+
+        <div id="sendFeedback" class="alert-box" style="display: none;"></div>
+
+        <div class="report-actions">
+          <button type="button" id="btnKirimSpreadsheet" class="btn btn-primary btn-lg" onclick="kirimKeSpreadsheet()">
+            📤 Kirim Hasil Belajar
+          </button>
+          <button type="button" class="btn btn-pastel" onclick="bukaRekapGuru()">
+            📊 Lihat Rekap Hasil Kelas
+          </button>
+          <button type="button" class="btn btn-outline" onclick="ulangDariAwal()">
+            🔄 Ulangi Pembelajaran
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL REKAP HASIL BELAJAR (UNTUK GURU & SISWA) -->
+  <div id="modalRekap" class="modal-backdrop" style="display: none;">
+    <div class="modal-window">
+      <div class="modal-head">
+        <h3>📊 Rekap Hasil Belajar Seluruh Siswa</h3>
+        <button type="button" class="modal-close" onclick="tutupRekapGuru()">✕</button>
+      </div>
+      <div class="modal-body" id="rekapTableArea">
+        <p>Memuat data dari Google Spreadsheet...</p>
+      </div>
+    </div>
+  </div>
+
+  <?!= include('script'); ?>
+</body>
+</html>
